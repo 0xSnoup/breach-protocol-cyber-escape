@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Breach Protocol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Audiowide&family=Roboto:wght@300;400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Full-Screen 3D Game Viewport -->
+      <section id="challenge-view" class="challenge-view" aria-label="Breach Protocol">
+        <div id="scene-container" class="scene-container"></div>
+
+        <!-- Subtle vignette + crosshair + minimal hover prompt -->
+        <div class="viewport-vignette"></div>
+        <div id="fps-crosshair" class="fps-crosshair hidden" aria-hidden="true"></div>
+        <div id="hover-tooltip" class="hover-tooltip hidden">
+          <span id="hover-tooltip-text">Inspect</span>
+        </div>
+
+        <!-- Minimal In-Game HUD -->
+        <div id="game-hud" class="game-hud hidden">
+          <!-- Top-Left: Room Progress Path & Objectives Checklist -->
+          <aside class="hud-left" aria-label="Objectives">
+            <div class="progress-track" aria-label="Room Progress">
+              <div id="prog-1" class="prog-step active">
+                <span class="prog-num">1</span>
+                <span class="prog-label">Finance</span>
+              </div>
+              <div class="prog-line"></div>
+              <div id="prog-2" class="prog-step">
+                <span class="prog-num">2</span>
+                <span class="prog-label">IT Dept</span>
+              </div>
+              <div class="prog-line"></div>
+              <div id="prog-3" class="prog-step">
+                <span class="prog-num">3</span>
+                <span class="prog-label">Server Room</span>
+              </div>
+            </div>
+
+            <ul class="objectives-list">
+              <li id="obj-1" class="obj-item active">
+                <span class="obj-check"></span>
+                <span>Finance: Unlock Windows PC &amp; recover Door 1 code</span>
+              </li>
+              <li id="obj-2" class="obj-item">
+                <span class="obj-check"></span>
+                <span>IT Dept: Reverse NexoraOps, trace SSH &amp; unlock Door 2</span>
+              </li>
+              <li id="obj-3" class="obj-item">
+                <span class="obj-check"></span>
+                <span>Server Room: Fix red cable, configure firewall &amp; escape</span>
+              </li>
+            </ul>
+          </aside>
+
+          <!-- Top-Right: Countdown Timer & Hint Trigger -->
+          <aside class="hud-right">
+            <div id="mission-timer" class="timer-value" aria-label="Time Remaining">15:00</div>
+            <button type="button" id="open-hint-btn" class="hud-hint-btn">Hint</button>
+          </aside>
+
+          <!-- Bottom-Center: Single Plain-Text Objective Caption -->
+          <div id="current-prompt-banner" class="prompt-caption">
+            Inspect the Finance desk, unlock the PC, and recover the access code.
+          </div>
+        </div>
+
+        <!-- Tactile 3D Patch Panel Dock (only active while wiring rack cables) -->
+        <div id="patch-3d-dock" class="patch-3d-dock hidden"></div>
+
+        <!-- Toast Notifications -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- Mission Start Overlay -->
+        <div id="briefing-overlay" class="modal-backdrop briefing-backdrop">
+          <div class="briefing-card">
+            <h1 class="briefing-title">BREACH PROTOCOL</h1>
+            <p class="briefing-lead">
+              An insider compromised the corporate network and locked down three rooms: <strong>Finance</strong>, <strong>IT Dept</strong>, and the <strong>Server Room</strong>.
+            </p>
+            <p class="briefing-sub">
+              Move with <strong>WASD</strong>, look around by dragging or pressing <strong>L</strong>, and click or press <strong>E</strong> on objects to inspect them.
+            </p>
+
+            <div class="briefing-objectives">
+              <ol>
+                <li>Room 1 — Recover the workstation login and Portal access code.</li>
+                <li>Room 2 — Analyze internal tools on the Linux desktop and trace SSH logs.</li>
+                <li>Room 3 — Fix the misrouted rack cable, block the rogue host, and escape.</li>
+              </ol>
+            </div>
+
+            <div class="briefing-footer">
+              <div class="briefing-timer">Time limit: <span>15:00</span></div>
+              <button type="button" id="start-mission-btn" class="btn-primary btn-lg">
+                Start Mission
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Object Inspection Modal -->
+        <div id="inspection-overlay" class="inspection-overlay hidden" role="dialog" aria-modal="true">
+          <div id="inspection-modal" class="inspection-modal">
+            <div class="modal-header">
+              <div>
+                <span id="modal-category" class="modal-category">INSPECTION</span>
+                <h3 id="modal-title" class="modal-title">Object</h3>
+              </div>
+              <button type="button" id="modal-close-btn" class="btn-secondary btn-sm">
+                Close [ESC]
+              </button>
+            </div>
+            <div id="modal-body" class="modal-body"></div>
+          </div>
+        </div>
+
+        <!-- Hint & End-of-Run Overlay -->
+        <div id="story-overlay" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+          <div id="story-card" class="story-card"></div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
